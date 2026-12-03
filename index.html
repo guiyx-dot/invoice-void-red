@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>发票列表 · 作废同步慧穗云红冲 · 需求说明</title>
+  <style>
+    :root { --bg: #f3f5f7; --ink: #1f1f1f; --sub: #595959; --line: #e6e8eb; --teal: #13c2c2; --link: #1677ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { margin: 0; font-size: 26px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    h3 { margin: 16px 0 8px; font-size: 14px; }
+    .lead { margin: 8px 0 0; color: var(--sub); }
+    .card { background: #fff; border-radius: 12px; padding: 18px; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #fafafa; color: var(--sub); font-weight: 550; }
+    td.item { white-space: nowrap; width: 88px; }
+    a { color: #0e7490; }
+    ol { margin: 8px 0 0; padding-left: 20px; }
+    li { margin: 6px 0; }
+    .foot { margin: 12px 0 0; color: var(--sub); font-size: 13px; }
+    figure { margin: 14px 0 0; }
+    img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { margin-top: 6px; color: var(--sub); font-size: 12px; line-height: 1.5; }
+    .shot-list { max-width: 860px; }
+    .shot-api { max-width: 420px; }
+    .shot-flow { max-width: 640px; }
+    .doc { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fafafa; }
+    .doc b { display: block; margin-bottom: 4px; }
+    .steps { margin: 8px 0 0; padding: 12px 14px 12px 36px; border-left: 3px solid var(--teal); background: #f7fffe; }
+    .proto { margin-top: 14px; border: 1px solid #e5e6eb; border-radius: 8px; background: #f6f8fb; }
+    .proto-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 0; }
+    .proto-head b { font-size: 15px; }
+    .proto-tools { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+    .btn { display: inline-block; height: 28px; padding: 0 12px; border-radius: 4px; background: var(--teal); color: #fff; font-size: 12px; line-height: 28px; }
+    .btn.ghost { margin-left: 8px; background: #fff; color: var(--ink); border: 1px solid #d9d9d9; }
+    .linkish { color: var(--link); font-size: 12px; margin-left: 14px; }
+    .grid { background: #fff; font-size: 12px; }
+    .grid th, .grid td { padding: 8px 12px; }
+    .ops { white-space: nowrap; }
+    .ops .line { display: flex; align-items: center; gap: 8px; color: var(--teal); }
+    .ops .bar { width: 1px; height: 12px; background: #d9d9d9; }
+    .ops .off { color: #c5c8ce; }
+    .drop { position: relative; display: inline-block; margin-top: 4px; color: var(--teal); }
+    .drop .caret { display: inline-block; margin-left: 2px; font-size: 10px; transform: scaleY(.8); }
+    .menu { margin-top: 6px; min-width: 132px; padding: 6px 0; background: #fff; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+    .menu div { padding: 5px 14px; color: #333; font-size: 12px; line-height: 1.4; }
+    .legend { margin: 8px 14px 12px; color: var(--sub); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>发票列表 · 作废同步慧穗云红冲</h1>
+    <p class="lead">数字中台「发票列表」点击「作废」后，状态立即变为已作废，并调用慧穗云开出红字发票。点击「下载」里面是「下载电子发票」和「红冲票据」。</p>
+
+    <section class="card">
+      <h2>改动内容</h2>
+      <table>
+        <thead><tr><th>项</th><th>现在</th><th>改为</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="item">作废</td>
+            <td>发票列表操作列可以点「作废」。只改中台自己的状态，不同步慧穗云</td>
+            <td>点击「作废」后，状态立即变为已作废，并按下面三步走整单红冲</td>
+          </tr>
+          <tr>
+            <td class="item">下载</td>
+            <td>操作列已有「下载」，下的是原发票</td>
+            <td>点击「下载」才展开。菜单里是「下载电子发票」；红冲票据可以下载时，同一菜单里再加「红冲票据」</td>
+          </tr>
+          <tr>
+            <td class="item">范围</td>
+            <td>数字中台发票列表</td>
+            <td>只改这一页上的作废和下载</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>下载原型</h3>
+      <p class="lead">菜单位置 数字中台-结算中心-发票管理</p>
+      <figure class="shot-list">
+        <img src="assets/invoice-void-red/01-list.png" alt="数字中台发票列表" />
+      </figure>
+      <div class="proto">
+        <div class="proto-head"><b>发票列表</b></div>
+        <div class="proto-tools">
+          <div><span class="btn">+ 新增发票</span><span class="btn ghost">发票导入</span></div>
+          <div><span class="linkish">下载模版</span><span class="linkish">导出</span></div>
+        </div>
+        <table class="grid">
+          <thead>
+            <tr><th>商户名称</th><th>发票来源</th><th>状态</th><th>发票抬头</th><th>操作</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>会员总商户</td>
+              <td>线上申请</td>
+              <td>已开票</td>
+              <td>有灵犀科技股份有限公司</td>
+              <td class="ops"><div class="line"><span>查看</span></div></td>
+            </tr>
+            <tr>
+              <td>特来电商户</td>
+              <td>线上申请</td>
+              <td>已作废</td>
+              <td>特来电新能源股份有限公司</td>
+              <td class="ops">
+                <div class="line"><span>查看</span><span class="bar"></span><span class="off">作废</span></div>
+                <div class="drop">下载<span class="caret">▾</span>
+                  <div class="menu"><div>下载电子发票</div><div>红冲票据</div></div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>特来电商户</td>
+              <td>线上申请</td>
+              <td>已开票</td>
+              <td>鲲鹏基因（北京）</td>
+              <td class="ops">
+                <div class="line"><span>查看</span><span class="bar"></span><span>作废</span></div>
+                <div class="drop">下载<span class="caret">▾</span></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="legend">第二行是已作废，「作废」置灰。点「下载」展开「下载电子发票」和「红冲票据」。置灰只看已作废，和票据无关。第三行仍是已开票，「作废」可点，点下去状态变为已作废。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>接口调用步骤</h2>
+      <ol class="steps">
+        <li>调用红字信息表填开接口，系统返回红字信息表 ID。</li>
+        <li>调用红字信息表查询接口，传入上一步返回的 ID。返回参数里有红字信息表编号、审核状态，用审核状态判断。</li>
+        <li>红字信息表审核成功后，调用发票红冲接口，走整单红冲，获取红字发票。</li>
+      </ol>
+      <figure class="shot-flow">
+        <img src="assets/invoice-void-red/03-flow.png" alt="红字信息表审核状态分支" />
+        <figcaption>审核状态分支。02、03 继续查；01、04 进入整单红冲；05、06、07、08 回到红字信息表上传，最多重试 3 次。</figcaption>
+      </figure>
+      <table>
+        <thead><tr><th>审核状态</th><th>怎么走</th></tr></thead>
+        <tbody>
+          <tr><td>01、04</td><td>进入发票红冲，走整单，开红字发票</td></tr>
+          <tr><td>02、03</td><td>继续查审核状态，先不红冲</td></tr>
+          <tr><td>05、06、07、08</td><td>回到红字信息表填开。最多重试 3 次，第三次仍是这些状态则停止</td></tr>
+        </tbody>
+      </table>
+      <p class="foot">状态含义沿用同一套慧穗云审核状态：01 无需确认，04 双方已确认，02 和 03 待确认，05 到 08 为否认、超时或撤销。</p>
+    </section>
+
+    <section class="card">
+      <h2>接口</h2>
+      <div class="doc">
+        <b>慧穗云接口文档</b>
+        <a href="https://www.yuque.com/huisuiyun/ngd5zk/fi434chg1rfdv3o9">https://www.yuque.com/huisuiyun/ngd5zk/fi434chg1rfdv3o9</a>
+        <p class="foot">入参、出参以这份文档为准。这次走整单：红字信息表填开、红字信息表查询、发票红冲。部分红冲的两套接口不调用。</p>
+      </div>
+      <figure class="shot-api">
+        <img src="assets/invoice-void-red/02-api.png" alt="慧穗云红字信息表和发票红冲接口目录" />
+      </figure>
+    </section>
+
+  </div>
+</body>
+</html>
